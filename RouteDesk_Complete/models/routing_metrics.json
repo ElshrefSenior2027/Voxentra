@@ -1,0 +1,9 @@
+{
+  "threshold": 0.725,
+  "margin_threshold": 0.12,
+  "coverage": 0.8968888888888888,
+  "automatically_routed": 4036,
+  "manual_review": 464,
+  "accuracy_among_auto_routed": 0.9692765113974232,
+  "all_test_accuracy": 0.9382222222222222
+}

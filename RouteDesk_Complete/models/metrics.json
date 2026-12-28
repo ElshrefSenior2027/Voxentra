@@ -1,0 +1,75 @@
+{
+  "dataset": "CFPB 2019, three operational departments, fresh balanced group-held-out test",
+  "selected_model": "Calibrated Linear SVM + three-department probability aggregation",
+  "train_rows": 90000,
+  "validation_rows": 4500,
+  "test_rows": 4500,
+  "train_groups": 90000,
+  "test_groups": 4500,
+  "accuracy": 0.9382222222222222,
+  "macro_f1": 0.9383125098593031,
+  "original_five_category_accuracy_same_test": 0.8904444444444445,
+  "four_category_accuracy_same_test": 0.9153333333333333,
+  "classification_report": {
+    "Credit & Collections": {
+      "precision": 0.9209486166007905,
+      "recall": 0.932,
+      "f1-score": 0.9264413518886679,
+      "support": 1500.0
+    },
+    "Mortgage": {
+      "precision": 0.9652351738241309,
+      "recall": 0.944,
+      "f1-score": 0.9544994944388271,
+      "support": 1500.0
+    },
+    "Retail Banking": {
+      "precision": 0.9293729372937294,
+      "recall": 0.9386666666666666,
+      "f1-score": 0.9339966832504146,
+      "support": 1500.0
+    },
+    "accuracy": 0.9382222222222222,
+    "macro avg": {
+      "precision": 0.9385189092395502,
+      "recall": 0.9382222222222222,
+      "f1-score": 0.9383125098593031,
+      "support": 4500.0
+    },
+    "weighted avg": {
+      "precision": 0.9385189092395504,
+      "recall": 0.9382222222222222,
+      "f1-score": 0.9383125098593034,
+      "support": 4500.0
+    }
+  },
+  "labels": [
+    "Credit & Collections",
+    "Mortgage",
+    "Retail Banking"
+  ],
+  "confusion_matrix": [
+    [
+      1398,
+      31,
+      71
+    ],
+    [
+      48,
+      1416,
+      36
+    ],
+    [
+      72,
+      20,
+      1408
+    ]
+  ],
+  "mapping": {
+    "Bank Accounts": "Retail Banking",
+    "Card Services": "Retail Banking",
+    "Credit Reporting": "Credit & Collections",
+    "Debt Collection": "Credit & Collections",
+    "Mortgage": "Mortgage"
+  }
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RouteDesk | Complaint management</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="#overview"><span class="brandmark">↗</span><span>RouteDesk<small>Complaint management</small></span></a>
+  <div class="nav-label">WORKSPACE</div>
+  <nav><button class="nav active" data-view="overview"><span>◉</span> Project overview</button><button class="nav" data-view="submit"><span>＋</span> New complaint</button><button class="nav" data-view="track"><span>⌕</span> Track complaint</button><button class="nav" data-view="staff"><span>▦</span> Staff dashboard</button></nav>
+  <div class="side-bottom"><span class="status-dot"></span> <span id="engine">Checking AI service…</span><small>Designed for a local demo</small></div>
+</aside>
+<main>
+<header class="topbar"><div id="breadcrumb">Project / Overview</div><span class="pill"><span class="status-dot"></span> AI-assisted routing</span></header>
+<section id="overview" class="view">
+  <div class="hero overview-hero"><div><span class="eyebrow">GRADUATION PROJECT</span><h1>Intelligent complaint routing</h1><p>Classify financial complaints, automatically assign the right team, and let people track their cases from submission to resolution.</p><div class="hero-actions"><button class="primary" id="try-demo">Try a complaint →</button><a class="secondary link-btn" href="/docs" target="_blank" rel="noopener">API documentation ↗</a></div></div><div class="hero-art" aria-hidden="true"><div class="ticket-icon"><span></span><span></span><span></span></div><i>↗</i></div></div>
+  <div class="stats" id="overview-stats" aria-live="polite"></div>
+  <div class="analytics"><article class="card"><h2>Classification performance</h2><p>F1-score by operational category on 4,500 independent test complaints.</p><div id="category-performance"></div></article><article class="card"><h2>Routing efficiency</h2><p>High-confidence cases are routed; uncertain cases receive human review.</p><div id="routing-performance"></div><div id="overview-message" aria-live="polite"></div></article></div>
+  <article class="card"><h2>How the system works</h2><div class="pipeline"><div><b>1. Complaint</b><small>Customer submits English text</small></div><div><b>2. AI classification</b><small>TF-IDF + calibrated Linear SVM</small></div><div><b>3. Intelligent routing</b><small>Three departments or manual review</small></div><div><b>4. Ticket tracking</b><small>SQLite, staff review and status updates</small></div></div><p class="overview-note">Results are based on a balanced historical CFPB dataset. Priority and sentiment are rule-based rather than separately trained models.</p></article>
+</section>
+<section id="submit" class="view hidden">
+  <div class="hero"><div><span class="eyebrow">CUSTOMER SUPPORT</span><h1>How can we help you?</h1><p>Tell us what happened. We'll find the right team to handle your complaint.</p></div><div class="hero-art" aria-hidden="true"><div class="ticket-icon"><span></span><span></span><span></span></div><i>↗</i></div></div>
+  <div class="content-grid">
+    <article class="card">
+      <div class="section-title"><div class="round-icon">✎</div><div><h2>Submit a complaint</h2><p>Describe your financial complaint in English.</p></div></div>
+      <form id="complaint-form"><label for="complaint">Complaint description</label><textarea id="complaint" minlength="10" maxlength="2000" required placeholder="e.g. My credit report shows an account that does not belong to me."></textarea><div class="form-foot"><span>Don't include passwords or payment card numbers.</span><span id="char-count">0 / 2000</span></div><button class="primary" type="submit" id="submit-btn">Submit complaint <span>→</span></button></form>
+      <div id="submit-message" aria-live="polite"></div>
+    </article>
+    <article class="card help"><h2>What happens next?</h2><ol class="steps"><li><b>Understand the issue</b><small>AI identifies the most likely operational complaint category.</small></li><li><b>Find the right team</b><small>Rules assign a department and priority.</small></li><li><b>Follow your ticket</b><small>Use your tracking code to check progress.</small></li></ol><hr><h3>Try a sample complaint</h3><div id="samples"></div></article>
+  </div>
+  <article id="result" class="card result hidden" aria-live="polite"></article>
+</section>
+<section id="track" class="view hidden"><span class="eyebrow">CUSTOMER PORTAL</span><h1>Track your complaint</h1><p class="description">Enter the tracking code you received when submitting your complaint.</p><article class="card narrow"><form id="track-form"><label for="track-id">Tracking code</label><input id="track-id" required placeholder="RD-XXXXXXXXXXXXXXXX"><button class="primary">Find complaint →</button></form><div id="track-message" aria-live="polite"></div></article><article id="track-result" class="card result hidden" aria-live="polite"></article></section>
+<section id="staff" class="view hidden">
+  <div class="page-title"><div><span class="eyebrow">OPERATIONS</span><h1>Staff dashboard</h1><p class="description">Monitor, triage and resolve incoming complaints.</p></div><button id="logout" class="secondary hidden">Sign out</button></div>
+  <article id="login-card" class="card narrow"><h2>Staff access</h2><p>Use the local staff access code to manage tickets.</p><form id="login"><label for="token">Access code</label><input id="token" type="password" required autocomplete="current-password"><button class="primary">Sign in →</button></form><small>Default demo code: demo-admin-2026</small><div id="login-message" aria-live="polite"></div></article>
+  <div id="staff-content" class="hidden"><div class="stats" id="stats"></div>
+    <div class="analytics"><article class="card"><div class="section-title"><div><h2>Department workload</h2><p>All submitted tickets by assigned team</p></div></div><div id="workload"></div></article><article class="card"><h2>Model evaluation</h2><p>Held-out real financial complaints</p><div id="metrics"></div></article></div>
+    <article class="card ticket-list"><div class="page-title"><div><h2>Complaint inbox</h2><p>Review and update routing decisions.</p></div><button id="refresh" class="secondary">Refresh</button></div><div class="filters"><input id="search" placeholder="Search ticket code or complaint"><select id="filter-status"><option value="">All statuses</option><option>New</option><option>In progress</option><option>Resolved</option></select><select id="filter-priority"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select></div><div id="staff-message" aria-live="polite"></div><div class="table-wrap"><table><thead><tr><th>Complaint</th><th>Category / Team</th><th>Priority</th><th>Status</th><th></th></tr></thead><tbody id="ticket-rows"></tbody></table></div></article>
+  </div>
+</section>
+<footer>RouteDesk · Graduation project demonstration</footer>
+</main>
+</div>
+<dialog id="edit"><form id="edit-form"><div class="page-title"><h2>Review ticket</h2><button type="button" id="close-edit" class="secondary">Close</button></div><p id="edit-text"></p><div id="edit-ai"></div><label for="edit-dept">Department</label><select id="edit-dept"></select><label for="edit-priority">Priority</label><select id="edit-priority"><option>Low</option><option>Medium</option><option>High</option></select><label for="edit-status">Status</label><select id="edit-status"><option>New</option><option>In progress</option><option>Resolved</option></select><button class="primary">Save changes</button><div id="edit-message" aria-live="polite"></div></form></dialog>
+<script src="/static/app.js"></script>
+</body></html>
